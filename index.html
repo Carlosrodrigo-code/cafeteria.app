@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafetería</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <h1>Cafetería</h1>
+  <p>Pedidos rápidos</p>
+</header>
+
+<main class="menu">
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" alt="Café">
+    <div class="info">
+      <h3>Café Americano</h3>
+      <p>$30</p>
+      <button onclick="agregar('Café Americano',30)">Agregar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1528731708534-816fe59f90cb" alt="Sandwich">
+    <div class="info">
+      <h3>Sandwich</h3>
+      <p>$50</p>
+      <button onclick="agregar('Sandwich',50)">Agregar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b" alt="Refresco">
+    <div class="info">
+      <h3>Refresco</h3>
+      <p>$25</p>
+      <button onclick="agregar('Refresco',25)">Agregar</button>
+    </div>
+  </div>
+
+</main>
+
+<!-- CARRITO -->
+<div class="carrito">
+  <div>
+    <strong>Total:</strong> $<span id="total">0</span>
+  </div>
+  
+  <div class="pago">
+  <p><b>Pago por transferencia</b></p>
+  <p>CLABE: <b>012345678901234567</b></p>
+  <p>Banco: <b>BBVA</b></p>
+  <p>Usa la referencia generada</p>
+</div>
+
+
+  <form action="https://formsubmit.co/carlosrodrigoese@gmail.com" method="POST" onsubmit="prepararPedido()">
+    <input type="hidden" name="Pedido" id="pedidoInput">
+    <input type="hidden" name="Total" id="totalInput">
+    <input type="hidden" name="Codigo" id="codigoInput">
+    <input type="hidden" name="_subject" value="Nuevo pedido cafetería">
+    <input type="hidden" name="_captcha" value="false">
+
+    <button type="submit">Pedir ahora</button>
+  </form>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
