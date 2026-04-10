@@ -2,21 +2,20 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Administrador</title>
+<title>Admin</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div id="loginAdmin" class="card">
-  <h2>🔐 Acceso Administrador</h2>
-  <input type="password" id="pin" placeholder="Ingresa PIN">
+<div id="loginAdmin" class="card" style="padding:20px;">
+  <h2>🔐 Panel Admin</h2>
+  <input type="password" id="pin" placeholder="Contraseña">
   <button onclick="verificarPIN()">Entrar</button>
 </div>
 
 <div id="panelAdmin" style="display:none;">
   <h1>📋 Pedidos</h1>
   <div id="pedidos"></div>
-  <button onclick="cerrarSesion()">Cerrar sesión</button>
 </div>
 
 <script src="app.js"></script>

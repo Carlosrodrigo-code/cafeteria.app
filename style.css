@@ -1,82 +1,255 @@
-* {
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
-
 body {
   margin: 0;
-  background: #f4f4f4;
-  padding-bottom: 90px;
+  font-family: Arial;
+  background: #f5f5f5;
 }
 
+/* HEADER */
 .header {
-  background: #000;
+  background: #111;
   color: white;
-  padding: 16px;
   text-align: center;
+  padding: 15px;
 }
 
+/* MENÚ */
 .menu {
-  padding: 12px;
+  padding: 15px;
+  padding-bottom: 180px; /* 🔥 espacio para que nada quede tapado */
 }
 
+/* TARJETAS */
 .card {
   background: white;
-  border-radius: 16px;
+  border-radius: 15px;
+  margin-bottom: 15px;
   overflow: hidden;
-  margin-bottom: 16px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: scale(1.02);
 }
 
 .card img {
   width: 100%;
-  max-height: 260px;
+  height: 180px;
   object-fit: cover;
-  display: block;
 }
 
+/* INFO */
 .info {
-  padding: 12px;
-}
-
-.info h3 {
-  margin: 0;
-}
-
-.info p {
-  font-size: 18px;
-  font-weight: bold;
-  margin: 8px 0;
+  padding: 10px;
 }
 
 .info button {
   width: 100%;
-  padding: 10px;
   background: #06C167;
-  border: none;
   color: white;
-  font-size: 16px;
-  border-radius: 10px;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
+.info button:hover {
+  background: #04a857;
+}
+
+/* CARRITO */
 .carrito {
   position: fixed;
   bottom: 0;
-  left: 0;
-  right: 0;
+  width: 100%;
   background: white;
-  padding: 14px;
+  padding: 10px;
+  box-shadow: 0 -5px 10px rgba(0,0,0,0.2);
+  z-index: 500;
+}
+
+.total-box {
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+/* BOTÓN PEDIR */
+.btn-pedir {
+  width: 100%;
+  background: black;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+/* BOTÓN ADMIN */
+.btn-admin {
+  position: fixed;
+  top: 15px;   /* 🔥 ahora arriba */
+  right: 15px;
+  background: linear-gradient(135deg, #000, #333);
+  color: white;
+  padding: 12px;
+  border-radius: 50%;
+  font-size: 18px;
+  text-decoration: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+
+  transition: all 0.3s ease;
+}
+
+/* 🔽 oculto al bajar */
+.btn-admin.hide {
+  transform: translateY(-100px);
+  opacity: 0;
+}
+
+/* 🔥 oculto */
+.btn-admin.hide {
+  transform: translateY(100px);
+  opacity: 0;
+}
+
+/* EFECTO HOVER */
+.btn-admin:hover {
+  transform: scale(1.1);
+}
+
+/* LISTA CARRITO */
+#listaCarrito {
+  list-style: none;
+  padding: 0;
+  max-height: 80px;
+  overflow-y: auto;
+}
+
+#listaCarrito li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+#listaCarrito button {
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* PANEL ADMIN */
+#panelAdmin {
+  padding: 20px;
+}
+
+.pedido-card {
+  background: white;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  border-left: 5px solid #06C167;
+}
+
+/* LOGIN ADMIN */
+#loginAdmin {
+  margin: 20px;
+  padding: 20px;
+}
+
+/* BOTÓN ELIMINAR PRO */
+.btn-eliminar {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-eliminar:hover {
+  background: #cc0000;
+  transform: scale(1.1);
+}
+
+/* ITEM DEL CARRITO */
+.item-carrito {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 -4px 10px rgba(0,0,0,0.2);
+  background: #ffffff;
+  padding: 8px 10px;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
-.carrito button {
-  padding: 10px 16px;
-  background: black;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  font-size: 16px;
+/* INFO */
+.info-item {
+  display: flex;
+  flex-direction: column;
 }
+
+.nombre {
+  font-weight: bold;
+}
+
+.precio {
+  font-size: 13px;
+  color: gray;
+}
+
+/* BOTONES + Y - */
+.acciones {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-mas, .btn-menos {
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* MÁS */
+.btn-mas {
+  background: #06C167;
+}
+
+.btn-mas:hover {
+  background: #04a857;
+}
+
+/* MENOS */
+.btn-menos {
+  background: #ff4d4d;
+}
+
+.btn-menos:hover {
+  background: #cc0000;
+}
+
+.btn-quitar {
+  background: transparent;
+  border: none;
+  color: red;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+

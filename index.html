@@ -9,23 +9,23 @@
 <body>
 
 <header class="header">
-  <h1>Cafetería</h1>
-  <p>Cafeteria Tecnologico Universitario Tuxtla</p>
+  <h1>☕ Cafetería TUT</h1>
+  <p>¡Hola! 👋 Bienvenido a la cafetería tut 😄 ¿Qué vas a pedir hoy?</p>
 </header>
 
 <main class="menu">
 
   <div class="card">
-    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" alt="Café">
+    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348">
     <div class="info">
-      <h3>Café Americano</h3>
+      <h3>Café</h3>
       <p>$30</p>
-      <button onclick="agregar('Café Americano',30)">Agregar</button>
+      <button onclick="agregar('Café',30)">Agregar</button>
     </div>
   </div>
 
   <div class="card">
-    <img src="https://images.unsplash.com/photo-1528731708534-816fe59f90cb" alt="Sandwich">
+    <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af">
     <div class="info">
       <h3>Sandwich</h3>
       <p>$50</p>
@@ -34,7 +34,7 @@
   </div>
 
   <div class="card">
-    <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b" alt="Refresco">
+    <img src="https://images.unsplash.com/photo-1581006852262-e4307cf6283a">
     <div class="info">
       <h3>Refresco</h3>
       <p>$25</p>
@@ -44,30 +44,26 @@
 
 </main>
 
-<!-- CARRITO -->
 <div class="carrito">
-  <div>
-    <strong>Total:</strong> $<span id="total">0</span>
+  <ul id="listaCarrito"></ul>
+  <div class="total-box">
+    Total: $<span id="total">0</span>
   </div>
-  
-  <div class="pago">
-  <p><b>Pago por transferencia</b></p>
-  <p>CLABE: <b>012345678901234567</b></p>
-  <p>Banco: <b>BBVA</b></p>
-  <p>Usa la referencia generada</p>
-</div>
 
+  <form action="https://formsubmit.co/carlosrodrigoese@gmail.com" method="POST" onsubmit="return enviarPedido(event)">
+    <input type="hidden" id="pedidoInput" name="Pedido">
+    <input type="hidden" id="totalInput" name="Total">
+    <input type="hidden" id="codigoInput" name="Codigo">
+    <input type="hidden" id="refInput" name="Referencia">
 
-  <form action="https://formsubmit.co/carlosrodrigoese@gmail.com" method="POST" onsubmit="prepararPedido()">
-    <input type="hidden" name="Pedido" id="pedidoInput">
-    <input type="hidden" name="Total" id="totalInput">
-    <input type="hidden" name="Codigo" id="codigoInput">
     <input type="hidden" name="_subject" value="Nuevo pedido cafetería">
     <input type="hidden" name="_captcha" value="false">
 
-    <button type="submit">Pedir ahora</button>
+    <button type="submit" class="btn-pedir">Pedir ahora</button>
   </form>
 </div>
+
+<a href="admin.html" class="btn-admin">⚙️</a>
 
 <script src="app.js"></script>
 </body>
